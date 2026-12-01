@@ -17,6 +17,8 @@ jobs:
           name: NiceVisuals
           path: build/libs/*.jar
       - name: Publish jar to branch
+        # inne gałęzie nie mogą nadpisać opublikowanego jara
+        if: github.ref == 'refs/heads/nicevisuals'
         run: |
           mkdir /tmp/out && cp build/libs/nicevisuals-*.jar /tmp/out/ && rm -f /tmp/out/*-sources.jar
           git config user.name "github-actions" && git config user.email "actions@github.com"

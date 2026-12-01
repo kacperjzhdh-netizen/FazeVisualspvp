@@ -3,7 +3,7 @@
   "id": "nicevisuals",
   "version": "${version}",
   "name": "LeafVisuals",
-  "description": "PvP visuals: click GUI (key X), HUD modules, hit marker, target HUD.",
+  "description": "PvP visuals: menu on Right Shift, cosmetics, HUD modules, hit marker, target HUD.",
   "authors": ["LeafVisuals"],
   "icon": "assets/nicevisuals/icon.png",
   "license": "All-Rights-Reserved",

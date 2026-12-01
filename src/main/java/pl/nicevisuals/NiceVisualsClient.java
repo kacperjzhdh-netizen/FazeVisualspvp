@@ -16,6 +16,11 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.ActionResult;
 import org.lwjgl.glfw.GLFW;
 import pl.nicevisuals.gui.ClickGui;
+import pl.nicevisuals.gui.LeafMenu;
+import pl.nicevisuals.cosmetics.Cosmetics;
+import pl.nicevisuals.cosmetics.CosmeticsFeature;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
+import net.minecraft.client.render.entity.PlayerEntityRenderer;
 import pl.nicevisuals.module.Module;
 import pl.nicevisuals.module.ModuleManager;
 
@@ -27,9 +32,13 @@ public class NiceVisualsClient implements ClientModInitializer {
     public void onInitializeClient() {
         modules = new ModuleManager();
         modules.load();
+        Cosmetics.load();
+        LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
+            if (renderer instanceof PlayerEntityRenderer player) helper.register(new CosmeticsFeature(player));
+        });
 
         openGui = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.nicevisuals.gui", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_X, "category.nicevisuals"));
+                "key.nicevisuals.menu", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT, "category.nicevisuals"));
 
         net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((client, screen, sw, sh) -> {
             if (!pl.nicevisuals.module.MenuStyle.applies(screen)) return;
@@ -50,7 +59,7 @@ public class NiceVisualsClient implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while (openGui.wasPressed()) {
-                if (mc.currentScreen == null) mc.setScreen(new ClickGui());
+                if (mc.currentScreen == null) mc.setScreen(new LeafMenu());
             }
             for (Module m : modules.modules) if (m.isEnabled()) m.onTick(mc);
         });
